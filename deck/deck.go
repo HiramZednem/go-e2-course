@@ -5,6 +5,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"math/rand/v2"
 	"os"
 	"strings"
 )
@@ -21,9 +22,15 @@ func (d deck) toString() string {
 	return strings.Join([]string(d),",")
 }
 
-func (d deck) saveToFile(name string) {
-	os.FileMode
-	os.WriteFile(name, []byte(d.toString()), )
+func (d deck) saveToFile(name string) error {
+	return os.WriteFile(name, []byte(d.toString()), 0666)
+}
+
+func (d deck) shuffle() {
+	for i := range d {
+		newPos := rand.IntN(len(d))
+		d[i], d[newPos] = d[newPos], d[i];
+	}
 }
 
 func newDeck() deck {
@@ -39,6 +46,18 @@ func newDeck() deck {
 		}
 	}
 	return d
+}
+
+func newDeckFromFile(filename string) deck {
+	// TODO: implement
+	data, err := os.ReadFile(filename)
+	if err != nil {
+		fmt.Println("Something went wrong", err)
+		os.Exit(1)
+	}
+
+	
+	return deck(strings.Split(string(data), ","))
 }
 
 func deal(d deck, size int) (newDeck, restOfDeck deck, err error) {

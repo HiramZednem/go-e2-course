@@ -3,7 +3,8 @@ package main
 import "fmt"
 
 func main() {
-	deck := newDeck()
-	fmt.Println(deck.toString())
-
+	cards := newDeckFromFile("test")
+	cards.shuffle()
+	fmt.Println(cards)
+	
 }
