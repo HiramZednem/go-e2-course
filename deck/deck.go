@@ -5,6 +5,8 @@ package main
 import (
 	"errors"
 	"fmt"
+	"os"
+	"strings"
 )
 
 type deck []string
@@ -13,6 +15,15 @@ func (d deck) print() {
 	for i, card := range d {
 		fmt.Println(i, card)
 	}
+}
+
+func (d deck) toString() string {
+	return strings.Join([]string(d),",")
+}
+
+func (d deck) saveToFile(name string) {
+	os.FileMode
+	os.WriteFile(name, []byte(d.toString()), )
 }
 
 func newDeck() deck {
