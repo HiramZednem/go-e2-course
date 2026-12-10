@@ -29,8 +29,30 @@ func main() {
 	
 	hiram.print()
 
+	punteroAhiram := &hiram
+	punteroAhiram.updateName("puntero")
+
+	hiram.print()
+
+	mySlice := make([]int, 10)
+	mySlice[0] = 1
+	mySlice[1] = 2
+	updateSlice(mySlice)
+
+	fmt.Println(mySlice)
+}
+
+func updateSlice(slice []int) {
+	slice[0] = 4
+	slice[7] = 8
+	slice = append(slice, 3)
+}
+
+func (p *person) updateName(newName string) {
+	(*p).firstName = newName
+	p.firstName = newName
 }
 
 func (p person) print() {
-	fmt.Printf("%+v", p)
+	// fmt.Printf("%+v\n", p)
 }
